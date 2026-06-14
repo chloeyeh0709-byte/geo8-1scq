@@ -1,0 +1,461 @@
+:root {
+  --paper: #fffdf6;
+  --line: #cfe3f5;
+  --margin: #f3b6c2;
+  --ink: #2e2a26;
+  --accent: #4a6fa5;
+  --accent-dark: #2f4d75;
+  --correct: #4caf72;
+  --wrong: #e0584f;
+  --shadow: rgba(60, 45, 20, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", "Patrick Hand", sans-serif;
+  background: #e9e2d3;
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.6), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(255,255,255,0.4), transparent 40%);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 24px 12px 60px;
+}
+
+.paper {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 38px,
+    var(--line) 38px,
+    var(--line) 39px
+  );
+  border-radius: 10px;
+  box-shadow: 0 10px 30px var(--shadow), 0 2px 8px rgba(0,0,0,0.05);
+  position: relative;
+  padding: 32px 28px 32px 56px;
+  overflow: hidden;
+}
+
+.margin-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36px;
+  width: 2px;
+  background: var(--margin);
+  opacity: 0.6;
+}
+
+/* ---------- Cover / index page ---------- */
+
+.cover {
+  text-align: center;
+  margin-bottom: 28px;
+  position: relative;
+}
+
+.washi {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 140px;
+  height: 28px;
+  background: repeating-linear-gradient(45deg, #ffd6e0, #ffd6e0 6px, #ffe3ea 6px, #ffe3ea 12px);
+  opacity: 0.85;
+  border-radius: 2px;
+}
+
+.title {
+  font-family: "Caveat", "Patrick Hand", sans-serif;
+  font-weight: 700;
+  font-size: 2.6rem;
+  margin: 28px 0 6px;
+  color: var(--accent-dark);
+  line-height: 1.25;
+}
+
+.title.small {
+  font-size: 1.9rem;
+  margin-top: 6px;
+}
+
+.title .sub {
+  font-size: 1.6rem;
+  color: var(--accent);
+}
+
+.cover-note {
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 1.05rem;
+  color: #6b5d4f;
+}
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 24px 0;
+}
+
+@media (max-width: 480px) {
+  .set-grid { grid-template-columns: 1fr; }
+}
+
+.set-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 22px 16px 18px;
+  border-radius: 6px;
+  font-family: "Patrick Hand", sans-serif;
+  box-shadow: 2px 4px 10px var(--shadow);
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.set-card:nth-child(odd) { --rot: -1.2deg; }
+.set-card:nth-child(even) { --rot: 1.2deg; }
+
+.set-card:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 4px 8px 16px var(--shadow);
+}
+
+.pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: radial-gradient(circle at 30% 30%, #fff, #d33 60%, #911 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgba(0,0,0,0.3);
+}
+
+.set-num {
+  font-family: "Caveat", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.set-range {
+  font-size: 1.1rem;
+}
+
+.set-count {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.sticky-yellow { background: #fff3b0; }
+.sticky-pink   { background: #ffd6e0; }
+.sticky-blue   { background: #cfe8ff; }
+.sticky-green  { background: #d4f5d0; }
+.sticky-orange { background: #ffe0bf; }
+.sticky-purple { background: #e3d6ff; }
+
+.footer-note {
+  text-align: center;
+  font-family: "Patrick Hand", sans-serif;
+  color: #8a7c6b;
+  font-size: 0.95rem;
+  margin-top: 20px;
+}
+
+/* ---------- Quiz page ---------- */
+
+.quiz-header {
+  margin-bottom: 18px;
+}
+
+.back-link {
+  display: inline-block;
+  font-family: "Patrick Hand", sans-serif;
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.progress-wrap {
+  background: #eee5d0;
+  border-radius: 999px;
+  height: 10px;
+  overflow: hidden;
+  margin: 10px 0 6px;
+  border: 1px solid #ddcfb4;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8fd3a0, #4caf72);
+  transition: width 0.3s ease;
+}
+
+.score-note {
+  font-family: "Patrick Hand", sans-serif;
+  color: #6b5d4f;
+  font-size: 0.95rem;
+}
+
+/* question card */
+
+.q-card {
+  background: #fffef9;
+  border: 1px solid #ecdfc4;
+  border-radius: 8px;
+  padding: 18px 16px;
+  margin-bottom: 22px;
+  box-shadow: 1px 2px 6px var(--shadow);
+  position: relative;
+}
+
+.q-num {
+  display: inline-block;
+  font-family: "Caveat", sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--accent-dark);
+  background: #fff3b0;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  margin-right: 8px;
+  transform: rotate(-4deg);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.q-stem {
+  display: inline;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  vertical-align: middle;
+}
+
+.q-table-wrap {
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.qtable {
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  width: 100%;
+  background: #fffef9;
+}
+
+.qtable th, .qtable td {
+  border: 1px solid #d8c9aa;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.qtable th {
+  background: #f3e9d2;
+}
+
+.q-image {
+  display: block;
+  max-width: 100%;
+  margin: 12px auto;
+  border: 1px solid #e0d4ba;
+  border-radius: 4px;
+  box-shadow: 1px 1px 5px var(--shadow);
+}
+
+.q-image-caption {
+  text-align: center;
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 0.85rem;
+  color: #998b78;
+  margin-top: -6px;
+  margin-bottom: 8px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid #e3d6ba;
+  border-radius: 8px;
+  background: #fffaf0;
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1.6;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  text-align: left;
+}
+
+.option:hover {
+  background: #fff3d6;
+  border-color: #d8c08a;
+}
+
+.option:active { transform: scale(0.99); }
+
+.option.disabled {
+  cursor: default;
+}
+
+.option .opt-letter {
+  font-family: "Caveat", sans-serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-dark);
+}
+
+.option.selected-correct {
+  background: #e3f7e6;
+  border-color: var(--correct);
+}
+.option.selected-correct .opt-letter {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #fff;
+}
+
+.option.selected-wrong {
+  background: #fdeceb;
+  border-color: var(--wrong);
+}
+.option.selected-wrong .opt-letter {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #fff;
+}
+
+.option.reveal-correct {
+  border-color: var(--correct);
+  background: #f0fbf1;
+}
+.option.reveal-correct .opt-letter {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #fff;
+}
+
+.feedback {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  display: none;
+}
+
+.feedback.show { display: block; }
+
+.feedback.correct {
+  background: #e7f8ea;
+  border-left: 5px solid var(--correct);
+}
+
+.feedback.wrong {
+  background: #fdeeec;
+  border-left: 5px solid var(--wrong);
+}
+
+.feedback .verdict {
+  font-family: "Caveat", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.feedback .verdict.correct-text { color: var(--correct); }
+.feedback .verdict.wrong-text { color: var(--wrong); }
+
+.feedback .explain-label {
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+/* result card */
+
+.result-card {
+  text-align: center;
+  padding: 24px;
+  border-radius: 8px;
+  background: #fff3b0;
+  box-shadow: 1px 2px 6px var(--shadow);
+  margin-top: 20px;
+}
+
+.result-card.hidden { display: none; }
+
+.result-card h2 {
+  font-family: "Caveat", sans-serif;
+  font-size: 1.8rem;
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+}
+
+#resultText {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 1.05rem;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid var(--accent-dark);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover { background: var(--accent-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent-dark);
+}
+
+.btn-outline:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}

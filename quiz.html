@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地理 L8-1 互動測驗 ｜ 作答中</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper">
+  <div class="margin-line"></div>
+
+  <header class="quiz-header">
+    <a href="index.html" class="back-link">← 回到題本選擇</a>
+    <h1 class="title small">第 <span id="setNo"></span> 份小考卷</h1>
+    <div id="progressWrap" class="progress-wrap">
+      <div id="progressBar" class="progress-bar"></div>
+    </div>
+    <div id="scoreNote" class="score-note"></div>
+  </header>
+
+  <main id="quizBody"></main>
+
+  <div id="resultCard" class="result-card hidden">
+    <h2>📋 本份小考卷完成！</h2>
+    <p id="resultText"></p>
+    <div class="result-actions">
+      <button id="retryBtn" class="btn">🔁 再做一次</button>
+      <a href="index.html" class="btn btn-outline">📚 回題本選擇</a>
+    </div>
+  </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>

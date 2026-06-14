@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地理 L8-1 互動測驗 ｜ 筆記本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="paper">
+  <div class="margin-line"></div>
+
+  <header class="cover">
+    <div class="washi"></div>
+    <h1 class="title">地理 L8-1<br><span class="sub">東亞 — 互動單選題本</span></h1>
+    <p class="cover-note">📒 把每 10 題裝訂成一份小考卷，挑一份開始練習吧！</p>
+  </header>
+
+  <main id="setList" class="set-grid"></main>
+
+  <footer class="footer-note">
+    <p>✏️ 點選題本即可開始作答，答題後會立即顯示正確答案與詳解。</p>
+    <p>共 56 題（第 1～56 題，單選題）</p>
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+  const grid = document.getElementById('setList');
+  const total = QUESTIONS.length;
+  const perSet = 10;
+  const setCount = Math.ceil(total / perSet);
+
+  const stickyColors = ['sticky-yellow','sticky-pink','sticky-blue','sticky-green','sticky-orange','sticky-purple'];
+
+  for (let i = 0; i < setCount; i++) {
+    const start = i * perSet + 1;
+    const end = Math.min((i + 1) * perSet, total);
+    const card = document.createElement('a');
+    card.href = `quiz.html?set=${i + 1}`;
+    card.className = `set-card ${stickyColors[i % stickyColors.length]}`;
+    card.innerHTML = `
+      <div class="pin"></div>
+      <div class="set-num">第 ${i + 1} 份</div>
+      <div class="set-range">第 ${start}～${end} 題</div>
+      <div class="set-count">共 ${end - start + 1} 題</div>
+    `;
+    grid.appendChild(card);
+  }
+</script>
+</body>
+</html>
